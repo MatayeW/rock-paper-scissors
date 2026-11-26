@@ -3,31 +3,127 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Document</title>
+        <title>Mataye's Arcade</title>
+        <!-- pixel font for the arcade look -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="styles.css">
     </head>
     <body>
-        <h1>Rock - Paper - Scissors</h1>
+        <div class="arcade">
 
-        <div class="choices">
-            <button onclick="playGame('rock')">👊</button>
-            <button onclick="playGame('paper')">✋</button>
-            <button onclick="playGame('scissors')">✌️</button>
+            <!-- HEADER -->
+            <header class="header">
+                <div class="logo">
+                    <span class="logoIcon">▶</span>
+                    <h1><span class="yellowText">Mataye's</span> <span class="pinkText">ARCADE</span></h1>
+                </div>
+                <div class="headerInfo">
+                    <span class="cyanText">HI-SCORE <span id="hiScoreDisplay">00</span></span>
+                    <span class="yellowText">1 PLAYER VS BOT</span>
+                </div>
+            </header>
+
+            <!-- SCORE BOXES -->
+            <section class="stats">
+                <div class="statBox cyanBox">
+                    <div class="statLabel cyanText">PLAYER 1</div>
+                    <div class="statNumber cyanText" id="playerScoreDisplay">00</div>
+                </div>
+                <div class="statBox pinkBox">
+                    <div class="statLabel pinkText">BOT</div>
+                    <div class="statNumber pinkText" id="computerScoreDisplay">00</div>
+                </div>
+                <div class="statBox yellowBox">
+                    <div class="statLabel yellowText">TIES</div>
+                    <div class="statNumber yellowText" id="tieScoreDisplay">00</div>
+                </div>
+                <div class="statBox greenBox">
+                    <div class="statLabel greenText">ROUND · STREAK</div>
+                    <div class="statNumber greenText">
+                        <span id="roundDisplay">00</span>
+                        <span class="dot">·</span>
+                        <span id="streakDisplay" class="streak">00</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MAIN AREA -->
+            <main class="main">
+
+                <!-- GAME ARENA -->
+                <section class="arena">
+                    <div class="fighters">
+                        <div class="fighter">
+                            <div class="fighterLabel cyanText">YOU</div>
+                            <div class="fighterBox cyanBox">
+                                <div class="fighterIcon cyanText" id="playerIcon">?</div>
+                                <div class="fighterStatus cyanText" id="playerDisplay">READY?</div>
+                            </div>
+                        </div>
+
+                        <div class="versus">
+                            <div class="vsLabel">VS</div>
+                            <div class="resultBox" id="resultDisplay">PRESS START</div>
+                            <div class="vsHint" id="roundHint">PICK YOUR WEAPON</div>
+                        </div>
+
+                        <div class="fighter">
+                            <div class="fighterLabel pinkText">BOT</div>
+                            <div class="fighterBox pinkBox">
+                                <div class="fighterIcon" id="computerIcon">🤖</div>
+                                <div class="fighterStatus pinkText" id="computerDisplay">WAITING</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <p class="chooseText yellowText">▸ CHOOSE YOUR MOVE (OR PRESS R / P / S)</p>
+
+                    <div class="choices">
+                        <button class="choiceBtn rockBtn" onclick="playGame('rock')">
+                            <span class="choiceEmoji">👊</span>
+                            <span>ROCK</span>
+                            <span class="keyHint">[R]</span>
+                        </button>
+                        <button class="choiceBtn paperBtn" onclick="playGame('paper')">
+                            <span class="choiceEmoji">✋</span>
+                            <span>PAPER</span>
+                            <span class="keyHint">[P]</span>
+                        </button>
+                        <button class="choiceBtn scissorsBtn" onclick="playGame('scissors')">
+                            <span class="choiceEmoji">✌️</span>
+                            <span>SCISSORS</span>
+                            <span class="keyHint">[S]</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- SIDEBAR -->
+                <aside class="sidebar">
+                    <div class="panel purpleBox">
+                        <div class="panelTitle">≔ ROUND LOG</div>
+                        <ul id="roundLog">
+                            <li class="emptyLog">NO ROUNDS YET...</li>
+                        </ul>
+                    </div>
+
+                    <div class="panel greenBox rules">
+                        <div class="panelTitle">RULES</div>
+                        <p><span class="pinkText">ROCK</span> BEATS <span class="yellowText">SCISSORS</span></p>
+                        <p><span class="yellowText">SCISSORS</span> BEATS <span class="cyanText">PAPER</span></p>
+                        <p><span class="cyanText">PAPER</span> BEATS <span class="pinkText">ROCK</span></p>
+                    </div>
+
+                    <button class="resetBtn" onclick="resetGame()">↻ RESET GAME</button>
+                </aside>
+            </main>
+
+            <footer class="footer">© 2026 RPS ARCADE · INSERT COIN <span class="blink">▮</span></footer>
         </div>
 
-        <div id="playerDisplay">PLAYER: </div>
-        <div id="computerDisplay">COMPUTER: </div>
-        <div id="resultDisplay"></div>
-
-        <div class="scoreDisplay">Player Score: 
-            <!-- in span element to be styled different than the rest of the div -->
-            <span id="playerScoreDisplay">0</span>
-        </div>
-
-        <div class="scoreDisplay">Computer Score:
-            <span id="computerScoreDisplay">0</span>
-        </div>
-        
         <script src="index.js"></script>
     </body>
 </html>
